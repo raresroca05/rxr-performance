@@ -75,6 +75,8 @@ The redirect pages keep `location.search` (so `?gclid=` from ads survives) and f
 - **Work guarantee** has no time limit (owner confirmed 2026-11-19). It is written in the "Siguranta si garantie" tile, the "Fara surprize" list and the FAQ; the ads promise it ("Oferim Garantia Lucrarilor"). Nothing beyond "lucrarea software are garantie, fara limita de timp" was confirmed, so do not write terms.
 - **Years of experience** stay off the site (owner, 2026-11-19), although the ads said "Peste 8 ani experienta". Do not add a number of years.
 - **Stage 2 and Stage 3** (owner, 2026-11-27): the owner does them, price on request. Stage 2 is the software for cars with a downpipe, a sport air filter and an exhaust. One FAQ entry, "Faceti si Stage 2 sau Stage 3?", says so, because Google Ads searches for these words land on the page. Nothing was confirmed about what Stage 3 includes or about fitting the parts, so do not write more than that, and no price.
+- **"Resoftare" words** (owner, 2026-12-06): people also search "resoftare auto", "soft auto" and "soft masina", and the ads reached those searches only by accident because none of the words was on the page. One FAQ entry, "Faceti si resoftare auto?", says they are other names for chip tuning, that is Stage 1. Keywords for these words go into Google Ads only after this is live.
+- **By appointment only** (owner, 2026-12-06): the workshop works only by appointment, Monday to Saturday, and no clock hours are shown anywhere. The hero pill says "Doar cu programare" (with the days it is 266px wide and drops to a second row on desktop; the row has room for 245px); the Contact line, the Program card and the FAQ entry "Cum fac o programare?" say it with the days, "de luni pana sambata"; `openingHoursSpecification` is out of the JSON-LD. Google Business has no hours either ("Open with no main hours", "Appointment required", the sentence in its description) and WhatsApp Business says "by appointment only". Do not add opening hours back.
 - **Hero stat "160+ clienti multumiti"** is real (owner confirmed 2026-10-29).
 - **Hero stat "2.500+ vehicule in calculator"** is the number the owner wants shown (2026-10-07); the DB itself now has 6,974 entries, so the claim is true. Do not change it unless the owner asks.
 
@@ -145,7 +147,7 @@ Generations are listed by start year, engines by power. The result's WhatsApp bu
 
 ## SEO
 
-- Schema.org `AutomotiveBusiness` (address, hours, sameAs, offer catalog) + `BreadcrumbList` on index
+- Schema.org `AutomotiveBusiness` (address, sameAs, offer catalog; no hours since 2026-12-06) + `BreadcrumbList` on index
 - Open Graph + Twitter Card (og-image.png is 1800x945 PNG); title targets "Chip tuning Stage 1 Cluj-Napoca"; no keywords meta (search engines ignore it)
 - `hreflang="ro"` + geo-targeting Romania, canonical URLs
 - `sitemap.xml`: index + confidentialitate only (old pages are redirects with canonical to `/`)
@@ -187,7 +189,7 @@ Generations are listed by start year, engines by power. The result's WhatsApp bu
 - Phone: +40 744 787 446
 - Email: contact@rxr-performance.ro (TODO: migrate to business email)
 - Address: Strada Sannicoara 6, 407042 Cluj-Napoca
-- Hours: Luni-Sambata 09:00-18:00
+- Hours: Luni-Sambata, only by appointment, no clock hours (owner, 2026-12-06)
 - Social: facebook.com/rxrperformance · instagram.com/rxrperformance · tiktok.com/@rxrperformance
 
 ## TODO
