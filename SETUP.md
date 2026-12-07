@@ -64,7 +64,7 @@ Deja rezolvate (nu mai necesita nimic): imagine OG, Apple Touch Icon, Google Sea
 
 ## 3. Google Places API pentru recenzii live
 
-**De ce**: pe homepage apar 3 carduri cu recenzii. Acum sunt placeholder. Le vrem sa fie recenziile reale Google.
+**De ce**: pe homepage apar 3 carduri cu recenzii reale, copiate de mana de pe Google (2026-12-07). Cu cheia si Place ID-ul, ultimele recenzii si numarul lor se incarca singure.
 
 ### Pas A — Iei Place ID-ul tau:
 
@@ -126,7 +126,7 @@ Deja rezolvate (nu mai necesita nimic): imagine OG, Apple Touch Icon, Google Sea
 1. Deschide `rxr-performance.ro`
 2. Scroll la sectiunea „Ce spun clientii nostri"
 3. Ar trebui sa vezi recenziile **reale** de pe Google (cu numele real al clientilor si textul lor)
-4. Daca tot vezi cele 3 placeholder, deschide DevTools → Console → cauta erori
+4. Daca tot vezi cele 3 recenzii copiate de mana, deschide DevTools → Console → cauta erori
    - `REQUEST_DENIED`: verifica restrictiile API key
    - `INVALID_REQUEST`: verifica Place ID-ul
 

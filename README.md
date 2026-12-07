@@ -73,7 +73,7 @@ Site promotional pentru atelierul RXR Performance — tuning ECU Stage 1, codari
         ├── vehicle-database.js   Generat din data/vehicles (6.974 motoare, 30 marci)
         ├── site.js               Meniul activ (desktop + breadcrumb pe mobil), bara de jos pe mobil
         ├── instagram.js          Proiectele de pe Instagram (Behold), incarcate cand te apropii de ele
-        ├── reviews.js            Loader recenzii Google Places (cu fallback static)
+        ├── reviews.js            Loader recenzii Google Places (neconfigurat; se vad cele 3 recenzii reale din HTML)
         ├── gtm.js                Loader Google Tag Manager (snippet extern din `<head>`)
         └── utils.js              Namespace `window.RXR`, tracking telefon + WhatsApp, link WhatsApp
 ```
@@ -93,6 +93,7 @@ Site promotional pentru atelierul RXR Performance — tuning ECU Stage 1, codari
 - **Stage 2 si Stage 3** (2026-11-27): se fac, cu pret la cerere. Stage 2 este softul pentru masini cu downpipe, filtru de aer sport si evacuare. Apare intr-o singura intrebare noua la „Intrebari frecvente", pentru ca reclamele Google pentru aceste cautari duc la pagina.
 - **Resoftare auto** (2026-12-06): oamenii cauta si „resoftare auto", „soft auto", „soft masina", iar cuvintele nu erau pe site. Apar intr-o singura intrebare noua, „Faceti si resoftare auto?", care spune ca sunt alte nume pentru chip tuning, adica Stage 1.
 - **Doar cu programare** (2026-12-06): programul este „Luni - Sambata, doar cu programare", fara ore. In hero scrie scurt „Doar cu programare"; la Contact (rand si card) si la intrebarea „Cum fac o programare?" apar si zilele. Orele au iesit si din datele Schema.org. La fel pe Google Business si pe WhatsApp Business.
+- **Recenzii reale** (2026-12-07): cele 3 recenzii de pe pagina erau exemple scrise de noi. Acum sunt 3 recenzii reale de pe Google, cu textul neschimbat (doar fara diacritice) si „Recenzie Google" sub nume. Sub stele scrie „13 recenzii Google" (5,0 din 13 pe Google, la 2026-12-07); cand numarul creste, se schimba de mana. Nu punem niciodata recenzii inventate pe site.
 - **Zone de atingere** (2026-11-18): pe mobil niciun link nu e sub 44 px: logo, meniul breadcrumb, meniul din footer, „Suna acum" si emailul din footer. La Contact, cardurile Telefon si Email se apasa pe toata suprafata.
 - Pe mobil, bara de jos cu „Suna acum" si „WhatsApp" apare doar dupa ce treci de butoanele din hero.
 
@@ -194,7 +195,7 @@ Site static pe **GitHub Pages**, branch `main`:
   2. Creezi API key, restrictionezi la `rxr-performance.ro/*` (HTTP referrer)
   3. [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id) → cauti „RXR Performance Cluj-Napoca"
   4. Completezi cele 2 valori in `reviews.js`
-- **Status**: ❌ Foloseste fallback static (3 carduri statice cu recenzii placeholder)
+- **Status**: ❌ Neconfigurat. Pe pagina sunt 3 recenzii reale copiate de mana de pe Google (2026-12-07)
 
 #### 3. Email business
 - Migrare completa catre `contact@rxr-performance.ro` (activ pe site; de confirmat casuta)

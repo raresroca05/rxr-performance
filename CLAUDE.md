@@ -46,7 +46,7 @@ Promotional website for automotive ECU tuning, car coding, and diagnostic servic
         ├── site.js           # Active section in .nav (desktop) and .crumbs (mobile); hides the
         │                     # mobile .action-bar while a [data-main-cta] row is on screen
         ├── instagram.js      # Behold feed -> [data-ig-grid] cards, fetched when the grid is near
-        ├── reviews.js        # Google Places reviews loader (static fallback in HTML)
+        ├── reviews.js        # Google Places reviews loader (not set up; the 3 real reviews in the HTML show)
         ├── gtm.js            # Google Tag Manager loader
         └── utils.js          # window.RXR: trackEvent, trackConversion, whatsappUrl, phone/WhatsApp click tracking
 ```
@@ -78,6 +78,7 @@ The redirect pages keep `location.search` (so `?gclid=` from ads survives) and f
 - **"Resoftare" words** (owner, 2026-12-06): people also search "resoftare auto", "soft auto" and "soft masina", and the ads reached those searches only by accident because none of the words was on the page. One FAQ entry, "Faceti si resoftare auto?", says they are other names for chip tuning, that is Stage 1. Keywords for these words go into Google Ads only after this is live.
 - **By appointment only** (owner, 2026-12-06): the workshop works only by appointment, Monday to Saturday, and no clock hours are shown anywhere. The hero pill says "Doar cu programare" (with the days it is 266px wide and drops to a second row on desktop; the row has room for 245px); the Contact line, the Program card and the FAQ entry "Cum fac o programare?" say it with the days, "de luni pana sambata"; `openingHoursSpecification` is out of the JSON-LD. Google Business has no hours either ("Open with no main hours", "Appointment required", the sentence in its description) and WhatsApp Business says "by appointment only". Do not add opening hours back.
 - **Hero stat "160+ clienti multumiti"** is real (owner confirmed 2026-10-29).
+- **Real reviews only** (owner, 2026-12-07): the three reviews in Recenzii were examples typed into the HTML, with made-up names and "Cluj-Napoca" under them. They were swapped for three real Google reviews (Razvan V., Dancu C., Maxx 55), each text as written minus its diacritics, with "Recenzie Google" under the name. The line under the stars reads "13 recenzii Google": Google showed 5,0 from 13 reviews on 2026-12-07. Never put an example or invented review on the page: EU consumer rules ban fake reviews shown as real. When the count on Google changes, update the "13" by hand (`reviews.js` would do it once its key and Place ID are set).
 - **Hero stat "2.500+ vehicule in calculator"** is the number the owner wants shown (2026-10-07); the DB itself now has 6,974 entries, so the claim is true. Do not change it unless the owner asks.
 
 ## Key Patterns
