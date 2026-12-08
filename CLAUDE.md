@@ -13,7 +13,7 @@ Promotional website for automotive ECU tuning, car coding, and diagnostic servic
 | HTML           | HTML5 (semantic, Schema.org structured data), inline SVG icon sprite (`<symbol id="i-…">` + `<use>`)       |
 | CSS            | Custom CSS only, one file `assets/css/main.css` (tokens in `:root`). No framework.                         |
 | JavaScript     | Vanilla ES6+ (IIFE modules), all `defer`                                                                   |
-| Fonts          | Google Fonts in one non-blocking request (`media=print` swap): Geist (wght 400-700, all text), Geist Mono (400-500, small labels), Instrument Serif italic (accent word in headings). |
+| Fonts          | Served from the site since 2026-12-08: `assets/fonts/` (Latin WOFF2 files, the same ones Google Fonts served, plus their OFL licences), `@font-face` at the top of `main.css`, Geist preloaded on all 3 pages. Geist (wght 400-700, all text), Geist Mono (400-500, small labels), Instrument Serif italic (accent word in headings). |
 | Tag management | Google Tag Manager (GTM-TTF724N7) — sole tracking install; GA/Ads managed in-container, nothing hardcoded |
 | Instagram feed | Behold.so JSON feed                                                                                       |
 | Cookie consent | CookieYes (Consent Mode v2) — loaded via GTM, key `57bb99c7…a303e0`                                       |
@@ -40,6 +40,7 @@ Promotional website for automotive ECU tuning, car coding, and diagnostic servic
 └── assets/
     ├── css/main.css          # Everything: tokens, buttons, header + crumbs, hero, sections, cards,
     │                         # projects, calculator, tiles, reviews, FAQ, contact, footer, action bar
+    ├── fonts/                # Geist, Geist Mono, Instrument Serif italic (Latin WOFF2) + OFL licences
     └── js/
         ├── main.js           # Calculator; loads vehicle-database.js only when #calculator is near.
         │                     # Also the phone tile picker (.pick) and the picked car that follows
@@ -192,7 +193,7 @@ Generations are listed by start year, engines by power. The result's WhatsApp bu
 - Since 2026-12-08 the privacy page no longer claims IP anonymising: `anonymize_ip` was a Universal Analytics setting and GA4 has none. Sections 2.2 and 8 say GA4 uses the IP address only for a rough country and city and does not keep it. Do not write "anonimizare IP" again.
 - Since 2026-12-08 the cookie list (7.2, now "analytics si de reclama") and section 5 name the cookies: `_ga` and `_ga_*` (2 years) and `_gcl_au` (90 days), the three that CookieYes's own scan of the live site found (its banner script, read 2026-12-08), plus `_gcl_aw` and `_gcl_gb` (90 days), which the Conversion Linker sets only after an ad click. The durations are Google's defaults (business.safety.google/adscookies); the container sets no cookie override. "14 luni" is the longest GA4 keeps visit data, not how long a cookie lives: do not write it as a cookie life again. If CookieYes's scan lists a new cookie, add it here and on the page.
 - Since 2026-12-08 the privacy page says remarketing: the container (version 12, read 2026-12-08) runs a Google Ads remarketing tag on every page. CookieYes starts analytics and ads as refused, so cookies and remarketing lists come only after a yes; the cookieless signal stays.
-- Since 2026-12-08 section 4 names everything that loads before any choice: Google Tag Manager, Google Fonts, CookieYes (sends a random ID each time the banner loads) and Behold. Section 3 gives them "interesul legitim". 7.3 names IDE on doubleclick.net (Google's own cookie, 13 months in the EEA) and says who sets no cookie. Section 10 no longer promises a banner for changes. The page says "doar daca accepti" only because consent starts as refused: if CookieYes or the container changes that, the page changes too.
+- Since 2026-12-08 section 4 names everything that loads before any choice: Google Tag Manager, CookieYes (sends a random ID each time the banner loads) and Behold. Section 3 gives them "interesul legitim". 7.3 names IDE on doubleclick.net (Google's own cookie, 13 months in the EEA) and says who sets no cookie. Section 10 no longer promises a banner for changes. The page says "doar daca accepti" only because consent starts as refused: if CookieYes or the container changes that, the page changes too.
 - Since 2026-12-08 section 2.1 says the Google ad mark comes right after "Buna!", as `utils.js` puts it. Before, it said the message "may start with" the mark.
 - **Manual step (dashboard):** enable Google Consent Mode in the CookieYes account so GTM tags respect consent.
 
@@ -202,8 +203,8 @@ Generations are listed by start year, engines by power. The result's WhatsApp bu
 - **WhatsApp** — back on 2026-10-20 (marketing data: it converted best). Number `40744787446`, links `https://wa.me/40744787446?text=…` with a prefilled message per service; `RXR.whatsappUrl(message)` builds them in JS. The number is never shown as text. Every WhatsApp link must carry `no-swap` and sit inside a `.wa-wrap.no-swap` span (see Tracking aliases).
 - **Phone** — every call button and link reads **"Suna acum"**. Since 2026-11-26 the `tel:` links dial the real number, 0744 787 446 (nothing swaps them to a WhatConverts number any more; Google's own call tracking may still show a visitor who came from an ad a Google forwarding number). The number is still not shown as text: it appears only in the meta description, the JSON-LD and the privacy page.
 - **Maps** — no embed any more (it was heavy); the contact section links to Google Maps directions and Waze.
-- **Google Fonts** — Geist, Geist Mono and Instrument Serif (italic only), one request.
-- Since 2026-12-08 the privacy page names Google Fonts (section 4): it loads on every visit, before any cookie choice, and sends the visitor's IP address to Google. It sets no cookie. Serving the fonts from the site itself would end that request (a proposal, not done).
+- **Fonts** — served from the site since 2026-12-08 (owner): Geist, Geist Mono and Instrument Serif (italic only), the Latin files Google Fonts served before (same bytes, 68 KB in all), each with its OFL licence in `assets/fonts/`. Before, every visit sent the visitor's IP address to Google Fonts, before any cookie choice (a German court fined a site for that in 2022). No page asks Google for fonts now and the CSP allows fonts from the site only: do not add a Google Fonts link back. A new weight or font goes into `assets/fonts/` with its licence, Latin letters only (the site has no diacritics, and `instagram.js` strips accents from captions).
+- Since 2026-12-08 the privacy page does not name Google Fonts: the fonts come from the site, so Google gets nothing from them.
 - **WhatConverts** — removed on 2026-11-26 (owner). It was the ads firm's call tracking, loaded via GTM from 2026-09; the account belonged to that firm, which the owner took out of every product. Its GTM tag is paused since container version 12 and its three hosts are out of the CSP. Do not re-add it. If a chat widget is ever added (Tawk.to, Crisp, JivoChat, Messenger…), put its hosts in the CSP first and load it only on tap, it is heavy.
 
 ## Removed services

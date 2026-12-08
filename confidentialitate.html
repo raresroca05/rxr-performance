@@ -30,7 +30,7 @@
   <meta name="theme-color" content="#0d1117">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdn-cookieyes.com https://*.google.com https://*.google.ro https://*.googleapis.com https://*.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://*.googlesyndication.com https://*.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://cdn-cookieyes.com https://log.cookieyes.com https://*.google.com https://*.google.ro https://*.googleapis.com https://*.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://*.googlesyndication.com https://*.doubleclick.net; frame-src 'self' https://*.google.com https://*.google.ro https://*.doubleclick.net">
+    content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdn-cookieyes.com https://*.google.com https://*.google.ro https://*.googleapis.com https://*.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://*.googlesyndication.com https://*.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://cdn-cookieyes.com https://log.cookieyes.com https://*.google.com https://*.google.ro https://*.googleapis.com https://*.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://*.googlesyndication.com https://*.doubleclick.net; frame-src 'self' https://*.google.com https://*.google.ro https://*.doubleclick.net">
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏎️</text></svg>">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -42,11 +42,8 @@
   <script src="assets/js/gtm.js" async></script>
   <!-- End Google Tag Manager -->
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..500&amp;family=Instrument+Serif:ital@1&amp;display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..500&amp;family=Instrument+Serif:ital@1&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="assets/css/main.css?v=2026-12-08">
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css?v=2026-12-08b">
   <script src="assets/js/utils.js" defer></script>
 
   <script type="application/ld+json">
@@ -133,7 +130,7 @@
               <li><strong>Pentru a oferi oferte personalizate</strong> bazate pe vehiculul tau — interesul legitim</li>
               <li><strong>Pentru a imbunatati site-ul si experienta utilizatorilor</strong> — consimtamant (art. 6(1)(a)) pentru cookies non-esentiale</li>
               <li><strong>Pentru a masura reclamele si a arata reclame RXR celor care au vizitat site-ul</strong> (Google Ads, remarketing) — consimtamant (art. 6(1)(a))</li>
-              <li><strong>Pentru a afisa site-ul</strong> (gazduire, fonturi, Google Tag Manager, bannerul de cookie-uri, proiectele Instagram) — interesul legitim (art. 6(1)(f))</li>
+              <li><strong>Pentru a afisa site-ul</strong> (gazduire, Google Tag Manager, bannerul de cookie-uri, proiectele Instagram) — interesul legitim (art. 6(1)(f))</li>
               <li><strong>Pentru a respecta obligatiile legale</strong> (contabilitate, fiscale) — obligatie legala (art. 6(1)(c))</li>
             </ul>
 
@@ -142,7 +139,6 @@
             <ul>
               <li><strong>Google LLC</strong> — Google Analytics 4 (statistici despre vizite) si Google Ads (masurarea reclamelor: aflam daca o vizita venita dintr-o reclama Google s-a incheiat cu o apasare pe WhatsApp sau cu un apel; pentru apeluri, Google poate afisa vizitatorilor veniti din reclame un numar de redirectionare). Tot prin Google Ads facem remarketing: Google poate arata reclame RXR celor care au vizitat site-ul. Cookie-urile Google se pun doar daca le accepti, iar remarketingul foloseste doar vizitele celor care au acceptat. Daca nu accepti, Google poate primi totusi un semnal fara cookie-uri, marcat ca fara acord (politica: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>)</li>
               <li><strong>Google Tag Manager (Google LLC)</strong> — fisierul care incarca bannerul de cookie-uri si masuratorile Google se descarca de pe serverele Google la fiecare vizita, inainte sa alegi ceva. Astfel browser-ul tau trimite catre Google adresa IP, tipul browser-ului si adresa site-ului. Tag Manager nu pune cookie-uri (politica: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>)</li>
-              <li><strong>Google Fonts (Google LLC)</strong> — fonturile site-ului se incarca de pe serverele Google la fiecare vizita, chiar daca nu accepti cookie-urile. Astfel browser-ul tau trimite catre Google adresa IP, tipul browser-ului si adresa site-ului. Google Fonts nu pune cookie-uri (politica: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>)</li>
               <li><strong>CookieYes</strong> — bannerul de cookie-uri. Se incarca la fiecare vizita si trimite catre CookieYes un cod aleator, legat de alegerea ta. Astfel serverele CookieYes primesc si adresa IP (politica: <a href="https://www.cookieyes.com/privacy-policy/" target="_blank" rel="noopener">cookieyes.com/privacy-policy</a>)</li>
               <li><strong>Meta (Facebook, Instagram)</strong> — formularele din reclamele noastre pe Facebook si Instagram. Datele pe care le scrii in formular ajung la noi prin Meta, iar Meta le pastreaza si ea, dupa propria politica (politica: <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">facebook.com/privacy/policy</a>)</li>
               <li><strong>Behold.so</strong> — proiectele Instagram de pe pagina principala. Cand te apropii de sectiunea Proiecte, browser-ul tau le incarca de pe serverele Behold, fara sa ceara acordul, si trimite astfel adresa IP. Behold nu pune cookie-uri (politica: <a href="https://behold.so/privacy" target="_blank" rel="noopener">behold.so/privacy</a>)</li>
@@ -188,7 +184,7 @@
             </ul>
 
             <h3>7.3 Cookies de la terti</h3>
-            <p>Daca accepti cookie-urile de reclama, Google poate folosi si cookie-uri pe domeniile proprii, de exemplu IDE pe doubleclick.net (13 luni), pentru reclame si remarketing. Google Tag Manager, Google Fonts, Behold.so si GitHub nu pun cookie-uri.</p>
+            <p>Daca accepti cookie-urile de reclama, Google poate folosi si cookie-uri pe domeniile proprii, de exemplu IDE pe doubleclick.net (13 luni), pentru reclame si remarketing. Google Tag Manager, Behold.so si GitHub nu pun cookie-uri.</p>
 
             <p>Poti gestiona cookie-urile si din setarile browser-ului tau.</p>
 

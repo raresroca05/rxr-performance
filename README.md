@@ -33,7 +33,7 @@ Site promotional pentru atelierul RXR Performance — tuning ECU Stage 1, codari
 | HTML | HTML5 semantic, Schema.org structured data |
 | CSS | CSS custom, fara framework — un singur fisier `main.css` |
 | JavaScript | Vanilla ES6+ (pattern IIFE) |
-| Fonts | Google Fonts, incarcate fara sa blocheze pagina: Geist (tot textul), Geist Mono (etichetele mici), Instrument Serif italic (cuvantul colorat din titluri) |
+| Fonts | Servite de pe site (`assets/fonts/`, fisiere WOFF2 cu licenta OFL), nu de la Google: Geist (tot textul), Geist Mono (etichetele mici), Instrument Serif italic (cuvantul colorat din titluri) |
 | Tag management | Google Tag Manager (`GTM-TTF724N7`) — singura instalare de tracking; GA/Ads se gestioneaza in container, nimic hardcodat |
 | Instagram feed | [Behold.so](https://behold.so) JSON feed (`feeds.behold.so`), randat de `instagram.js` |
 | Cookie consent | [CookieYes](https://www.cookieyes.com) — Consent Mode v2, incarcat prin GTM |
@@ -68,6 +68,7 @@ Site promotional pentru atelierul RXR Performance — tuning ECU Stage 1, codari
 └── assets/
     ├── css/
     │   └── main.css              Tot stilul: culori, butoane, header, sectiuni, carduri, footer
+    ├── fonts/                    Fonturile site-ului (Geist, Geist Mono, Instrument Serif) si licentele lor
     └── js/
         ├── main.js               Calculator (lista de masini se descarca doar cand ajungi la el); pe telefon alegerea pe pasi; masina aleasa in bara de jos
         ├── vehicle-database.js   Generat din data/vehicles (6.974 motoare, 30 marci)
