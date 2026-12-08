@@ -1145,6 +1145,8 @@ button, input, select { font: inherit; }
   font-size: .86rem;
 }
 
+.note p { max-width: 75ch; }
+
 .note strong { color: var(--text-2); }
 
 .note .icon {
@@ -1848,9 +1850,10 @@ button, input, select { font: inherit; }
   transition: transform .2s, color .2s;
 }
 
-.ask:hover .icon:last-child {
-  color: var(--text);
-  transform: translateX(3px);
+.ask:hover .icon:last-child { color: var(--text); }
+
+@media (hover: hover) {
+  .ask:hover .icon:last-child { transform: translateX(3px); }
 }
 
 .info {
