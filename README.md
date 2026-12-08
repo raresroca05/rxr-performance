@@ -33,7 +33,7 @@ Site promotional pentru atelierul RXR Performance — tuning ECU Stage 1, codari
 | HTML | HTML5 semantic, Schema.org structured data |
 | CSS | CSS custom, fara framework — un singur fisier `main.css` |
 | JavaScript | Vanilla ES6+ (pattern IIFE) |
-| Fonts | Servite de pe site (`assets/fonts/`, fisiere WOFF2 cu licenta OFL), nu de la Google: Geist (tot textul), Geist Mono (etichetele mici), Instrument Serif italic (cuvantul colorat din titluri) |
+| Fonts | Servit de pe site (`assets/fonts/`, un singur fisier WOFF2 cu licenta OFL), nu de la Google: Archivo (din 2026-12-08), un font care isi schimba latimea: titluri late, butoane si etichete putin mai late, textul normal |
 | Tag management | Google Tag Manager (`GTM-TTF724N7`) — singura instalare de tracking; GA/Ads se gestioneaza in container, nimic hardcodat |
 | Instagram feed | [Behold.so](https://behold.so) JSON feed (`feeds.behold.so`), randat de `instagram.js` |
 | Cookie consent | [CookieYes](https://www.cookieyes.com) — Consent Mode v2, incarcat prin GTM |
@@ -68,7 +68,7 @@ Site promotional pentru atelierul RXR Performance — tuning ECU Stage 1, codari
 └── assets/
     ├── css/
     │   └── main.css              Tot stilul: culori, butoane, header, sectiuni, carduri, footer
-    ├── fonts/                    Fonturile site-ului (Geist, Geist Mono, Instrument Serif) si licentele lor
+    ├── fonts/                    Fontul site-ului (Archivo, un fisier) si licenta lui
     └── js/
         ├── main.js               Calculator (lista de masini se descarca doar cand ajungi la el); pe telefon alegerea pe pasi; masina aleasa in bara de jos
         ├── vehicle-database.js   Generat din data/vehicles (6.974 motoare, 30 marci)
@@ -84,11 +84,11 @@ Site promotional pentru atelierul RXR Performance — tuning ECU Stage 1, codari
 ## Pagina principala (one page)
 
 - **Header**: logo, meniu (desktop), buton WhatsApp si buton telefon (doar iconite). Pe mobil, sub header e un meniu tip breadcrumb (Acasa / Proiecte / Calculator / Recenzii / Preturi / Contact).
-- **Aspect** (din 2026-11-16, dupa raresroca.com): fundal gri-inchis, texte aliniate la stanga, sectiuni numerotate („01 Proiecte", „02 Calculator"...), butoane rotunjite; albastru pentru apel si verde pentru WhatsApp au ramas.
-- **Hero**: „Chip tuning pentru toata Transilvania", atelier in Cluj-Napoca, clienti din Sibiu, Bistrita, Alba, Mures, Salaj, Satu Mare; fara pret in hero (preturile sunt doar la Servicii si preturi), butoane „Suna acum" si „WhatsApp" (numarul nu apare ca text pe pagina). In dreapta (sub butoane pe mobil), un card cu un grafic de putere: BMW 320d F30, 190 CP de serie si 236 CP estimat dupa Stage 1, cifrele din calculator. Dedesubt, 4 statistici.
+- **Aspect** (din 2026-12-08, design complet nou la cererea proprietarului, directia aleasa de Claude): pagina arata ca o harta de tuning, cu culori de la albastru rece la rosu cald, ca intr-un program de calibrare. Sectiunile alterneaza intre inchis si deschis (Calculator, Recenzii si Intrebari sunt deschise), iar titlul fiecarei sectiuni are un patratel in culoarea urmatoare de pe scara, fara numere. Un singur font, Archivo. Butoanele de apel sunt albe pe fond inchis si negre pe fond deschis; WhatsApp a ramas verde. Textele de pe pagina au ramas exact aceleasi, ca sa nu se schimbe nota din Google Ads. Inainte (2026-11-16 - 2026-12-08): aspectul raresroca.com, gri-inchis cu albastru.
+- **Hero**: „Chip tuning pentru toata Transilvania", atelier in Cluj-Napoca, clienti din Sibiu, Bistrita, Alba, Mures, Salaj, Satu Mare; fara pret in hero (preturile sunt doar la Servicii si preturi), butoane „Suna acum" si „WhatsApp" (numarul nu apare ca text pe pagina). In dreapta (sub butoane pe telefon si tableta), un card cu o harta de cuplu pentru BMW 320d F30 (5 randuri de pedala, 7 coloane de turatie) si un buton Serie / Stage 1; dedesubt 190 CP de serie, 236 CP estimat, +24%, cifrele din calculator. Casutele dintre ele sunt o ilustratie facuta din aceste cifre, nu o harta reala, de aceea cardul scrie „Estimare". Dedesubt, 4 statistici.
 - **Proiecte**: ultimele 8 postari de pe Instagram (Behold JSON feed). Pe mobil se gliseaza.
 - **Calculator Stage 1**, **De ce RXR** (+ certificari, 4 pasi), **Recenzii**.
-- **Servicii si preturi** (dupa recenzii, la cererea marketingului): 6 carduri egale, fiecare cu pret si doua butoane mici (WhatsApp cu mesaj pregatit pentru serviciul respectiv, telefon).
+- **Servicii si preturi** (dupa recenzii, la cererea marketingului): 6 randuri (pachetul intr-un chenar), fiecare cu pret si doua butoane mici (WhatsApp cu mesaj pregatit pentru serviciul respectiv, telefon).
 - **Intrebari frecvente**, **Contact** (adresa, program, telefon, email, Maps/Waze, social).
 - **Cuvintele din reclame** (2026-11-19): Google Ads nota pagina „sub medie", desi viteza e buna. Am pus in titluri si in 4 intrebari noi cuvintele pe care le cauta oamenii (chip tuning, soft tuning auto, soft Stage 1, tuning ECU, remapare ECU). Garantia lucrarii, fara limita de timp, apare la „De ce RXR", la „Fara surprize" si la intrebari. Anii de experienta nu apar pe site.
 - **Stage 2 si Stage 3** (2026-11-27): se fac, cu pret la cerere. Stage 2 este softul pentru masini cu downpipe, filtru de aer sport si evacuare. Apare intr-o singura intrebare noua la „Intrebari frecvente", pentru ca reclamele Google pentru aceste cautari duc la pagina. Din 2026-12-08 pagina nu mai numeste downpipe-ul: scrie doar filtru de aer sport si evacuare, la fel ca reclamele.

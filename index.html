@@ -38,7 +38,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdn-cookieyes.com https://*.google.com https://*.google.ro https://*.googleapis.com https://*.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://*.googlesyndication.com https://*.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://feeds.behold.so https://cdn-cookieyes.com https://log.cookieyes.com https://*.google.com https://*.google.ro https://*.googleapis.com https://*.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://*.googlesyndication.com https://*.doubleclick.net; frame-src 'self' https://*.google.com https://*.google.ro https://*.doubleclick.net">
-  <meta name="theme-color" content="#0d1117">
+  <meta name="theme-color" content="#0f1419">
   <meta name="format-detection" content="telephone=yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -58,8 +58,8 @@
   <!-- End Google Tag Manager -->
 
   <link rel="preconnect" href="https://feeds.behold.so" crossorigin>
-  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=2026-12-08b">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css?v=2026-12-08c">
   <script src="assets/js/utils.js" defer></script>
 
   <script type="application/ld+json">
@@ -207,7 +207,7 @@
               <li class="pill"><span class="dot" aria-hidden="true"></span>Consultanta gratuita</li>
               <li class="pill pill--hours"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Doar cu programare</li>
             </ul>
-            <h1 class="display-xl">Chip tuning pentru toata <em>Transilvania</em>.</h1>
+            <h1 class="display-xl">Chip tuning pentru toata Transilvania.</h1>
             <p class="hero__regions">Vin la noi soferi din Sibiu, Bistrita, Alba, Mures, Salaj si Satu Mare.</p>
             <p class="lead">Remapare motor si cutie automata, codari BMW si diagnoza auto. Pana la +28% putere (estimat), software-ul original salvat, totul 100% reversibil.</p>
             <div class="btn-row btn-row--main" data-main-cta>
@@ -215,36 +215,29 @@
               <span class="wa-wrap no-swap"><a href="https://wa.me/40744787446?text=Buna%21%20As%20vrea%20o%20oferta.%20Masina%20mea%20este%3A%20" target="_blank" rel="noopener noreferrer" class="btn btn--wa btn-cta-wa no-swap"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></span>
             </div>
           </div>
-          <figure class="dyno" aria-label="Exemplu din calculator: BMW 320d F30, 190 CP de serie, estimat 236 CP dupa Stage 1">
-            <div class="dyno__bar">
-              <span><i class="dot dot--red" aria-hidden="true"></i>BMW 320d F30 LCI</span>
-              <span class="dyno__live"><i class="dot" aria-hidden="true"></i>Estimare</span>
+          <figure class="map" aria-label="Exemplu din calculator: BMW 320d F30, 190 CP de serie, estimat 236 CP dupa Stage 1">
+            <div class="map__bar">
+              <p class="map__title"><b>BMW 320d F30 LCI</b><span><i class="dot" aria-hidden="true"></i>Estimare</span></p>
+              <div class="map__switch" role="radiogroup" aria-label="Harta afisata">
+                <label><input type="radio" name="map-view" id="map-stock"><span>Serie</span></label>
+                <label><input type="radio" name="map-view" id="map-stage" checked><span>Stage 1</span></label>
+              </div>
             </div>
-            <div class="dyno__plot" aria-hidden="true">
-              <svg class="dyno__chart" viewBox="0 0 320 132" focusable="false">
-                <defs>
-                  <linearGradient id="dyno-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#2563eb" stop-opacity=".42"/>
-                    <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <g class="dyno__grid"><line x1="8" x2="312" y1="18.2" y2="18.2"/><line x1="8" x2="312" y1="38.9" y2="38.9"/><line x1="8" x2="312" y1="59.7" y2="59.7"/><line x1="8" x2="312" y1="80.5" y2="80.5"/><line x1="8" x2="312" y1="101.2" y2="101.2"/></g>
-                <path class="dyno__area" d="M8.0 100.4C14.3 96.7 33.3 85.5 46.0 78.4C58.7 71.3 71.3 63.6 84.0 57.6C96.7 51.6 109.3 46.5 122.0 42.2C134.7 38.0 147.3 34.9 160.0 32.3C172.7 29.6 185.3 27.8 198.0 26.5C210.7 25.1 223.3 23.6 236.0 24.0C248.7 24.4 261.3 26.1 274.0 29.0C286.7 31.8 305.7 39.0 312.0 41.0L312 122L8 122Z"/>
-                <path class="dyno__stock" d="M8.0 103.3C14.3 100.5 33.3 92.2 46.0 86.7C58.7 81.2 71.3 74.9 84.0 70.1C96.7 65.2 109.3 61.1 122.0 57.6C134.7 54.2 147.3 51.5 160.0 49.3C172.7 47.2 185.3 45.8 198.0 44.7C210.7 43.7 223.3 42.8 236.0 43.1C248.7 43.4 261.3 44.3 274.0 46.4C286.7 48.5 305.7 54.0 312.0 55.5"/>
-                <path class="dyno__stage" d="M8.0 100.4C14.3 96.7 33.3 85.5 46.0 78.4C58.7 71.3 71.3 63.6 84.0 57.6C96.7 51.6 109.3 46.5 122.0 42.2C134.7 38.0 147.3 34.9 160.0 32.3C172.7 29.6 185.3 27.8 198.0 26.5C210.7 25.1 223.3 23.6 236.0 24.0C248.7 24.4 261.3 26.1 274.0 29.0C286.7 31.8 305.7 39.0 312.0 41.0"/>
-                <circle class="dyno__peak dyno__peak--stock" cx="236" cy="43.1" r="3"/>
-                <circle class="dyno__peak" cx="236" cy="24" r="3.5"/>
-              </svg>
-              <span class="dyno__tag dyno__tag--stage">236 CP</span>
-              <span class="dyno__tag dyno__tag--stock">190 CP</span>
+            <div class="map__grid" aria-hidden="true">
+              <span class="map__corner">Nm</span><span class="map__col">1000</span><span class="map__col">1500</span><span class="map__col">2000</span><span class="map__col">2500</span><span class="map__col">3000</span><span class="map__col">3500</span><span class="map__col">4000</span>
+              <span class="map__row">100%</span><i style="--c:0;--s:#a5da53;--t:#e7d542"><b>250</b><b>310</b></i><i style="--c:1;--s:#ffc53e;--t:#ff7e41"><b>350</b><b>440</b></i><i style="--c:2;--s:#ff9f3c;--t:#ff5d47"><b>400</b><b>480</b></i><i style="--c:3;--s:#ff9f3c;--t:#ff5d47"><b>400</b><b>480</b></i><i style="--c:4;--s:#ffae3d;--t:#ff6e44"><b>380</b><b>460</b></i><i style="--c:5;--s:#fcd240;--t:#ff973d"><b>330</b><b>410</b></i><i style="--c:6;--s:#bfdb48;--t:#ffc53e"><b>270</b><b>350</b></i>
+              <span class="map__row">80%</span><i style="--c:0;--s:#65d479;--t:#b5dc4a"><b>210</b><b>260</b></i><i style="--c:1;--s:#ddd744;--t:#ffb63e"><b>300</b><b>370</b></i><i style="--c:2;--s:#ffcd3f;--t:#ff9f3c"><b>340</b><b>400</b></i><i style="--c:3;--s:#ffcd3f;--t:#ff9f3c"><b>340</b><b>400</b></i><i style="--c:4;--s:#f2d441;--t:#ffa73d"><b>320</b><b>390</b></i><i style="--c:5;--s:#c9d947;--t:#ffc53e"><b>280</b><b>350</b></i><i style="--c:6;--s:#85d766;--t:#d3d846"><b>230</b><b>290</b></i>
+              <span class="map__row">60%</span><i style="--c:0;--s:#3ecbaf;--t:#54d282"><b>160</b><b>200</b></i><i style="--c:1;--s:#85d766;--t:#c9d947"><b>230</b><b>280</b></i><i style="--c:2;--s:#b5dc4a;--t:#e7d542"><b>260</b><b>310</b></i><i style="--c:3;--s:#b5dc4a;--t:#e7d542"><b>260</b><b>310</b></i><i style="--c:4;--s:#95d95d;--t:#d3d846"><b>240</b><b>290</b></i><i style="--c:5;--s:#65d479;--t:#b5dc4a"><b>210</b><b>260</b></i><i style="--c:6;--s:#3ecda3;--t:#75d570"><b>170</b><b>220</b></i>
+              <span class="map__row">40%</span><i style="--c:0;--s:#3dc0e7;--t:#3dc6d2"><b>110</b><b>130</b></i><i style="--c:1;--s:#3ecaba;--t:#44d18c"><b>150</b><b>190</b></i><i style="--c:2;--s:#3ecda3;--t:#65d479"><b>170</b><b>210</b></i><i style="--c:3;--s:#3ecda3;--t:#65d479"><b>170</b><b>210</b></i><i style="--c:4;--s:#3ecbaf;--t:#54d282"><b>160</b><b>200</b></i><i style="--c:5;--s:#3dc8c6;--t:#3fcf97"><b>140</b><b>180</b></i><i style="--c:6;--s:#3cc4de;--t:#3ecaba"><b>120</b><b>150</b></i>
+              <span class="map__row">20%</span><i style="--c:0;--s:#5794fc;--t:#4ea2f5"><b>50</b><b>70</b></i><i style="--c:1;--s:#4aaaf1;--t:#42b9eb"><b>80</b><b>100</b></i><i style="--c:2;--s:#46b2ee;--t:#3dc0e7"><b>90</b><b>110</b></i><i style="--c:3;--s:#46b2ee;--t:#3dc0e7"><b>90</b><b>110</b></i><i style="--c:4;--s:#4aaaf1;--t:#42b9eb"><b>80</b><b>100</b></i><i style="--c:5;--s:#4ea2f5;--t:#46b2ee"><b>70</b><b>90</b></i><i style="--c:6;--s:#539bf8;--t:#4aaaf1"><b>60</b><b>80</b></i>
             </div>
-            <div class="dyno__axis" aria-hidden="true"><span>1000</span><span>2000</span><span>3000</span><span>4000</span><span>rpm</span></div>
-            <div class="dyno__stats">
+            <div class="map__axis" aria-hidden="true"><span>Pedala</span><span>Turatie, rpm</span></div>
+            <div class="map__stats">
               <p><span>Serie</span><b>190 CP</b></p>
-              <p><span>Stage 1</span><b class="is-accent">236 CP</b></p>
+              <p><span>Stage 1</span><b class="is-hot">236 CP</b></p>
               <p><span>Castig</span><b class="is-good">+24%</b></p>
             </div>
-            <p class="dyno__stack"><span>In atelier</span><b>ECU <i>+</i> TCU <i>+</i> Codari BMW</b></p>
+            <p class="map__stack"><span>In atelier</span><b>ECU <i>+</i> TCU <i>+</i> Codari BMW</b></p>
           </figure>
         </div>
         <ul class="stats">
@@ -256,11 +249,11 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="proiecte" data-ig-root data-ig-state="loading">
+    <section class="section" id="proiecte" data-ig-root data-ig-state="loading">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow">Proiecte</p>
-          <h2 class="display-lg">Masini reale, <em>rezultate reale</em>.</h2>
+          <h2 class="display-lg">Masini reale, rezultate reale.</h2>
           <p class="lead">Ultimele lucrari de chip tuning si codari din atelier, direct de pe Instagram.</p>
         </div>
         <div class="projects" data-ig-grid data-limit="8">
@@ -277,11 +270,11 @@
       </div>
     </section>
 
-    <section class="section" id="calculator">
+    <section class="section section--light" id="calculator">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow">Calculator</p>
-          <h2 class="display-lg">Cat <em>poate</em> masina ta cu Stage&nbsp;1?</h2>
+          <h2 class="display-lg">Cat poate masina ta cu Stage&nbsp;1?</h2>
           <p class="lead">Alege marca, modelul, generatia si motorizarea. Iti aratam puterea si cuplul estimate dupa remapare.</p>
         </div>
         <div class="calc" data-picker>
@@ -370,11 +363,11 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="despre">
+    <section class="section" id="despre">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow">De ce RXR</p>
-          <h2 class="display-lg">Soft tuning auto, <em>fara riscuri</em>.</h2>
+          <h2 class="display-lg">Soft tuning auto, fara riscuri.</h2>
           <p class="lead">Lucram doar pe software: tuning ECU si TCU, codari si diagnoza. Fiecare lucrare pleaca de la un backup al fisierului original si se termina cu un test real.</p>
         </div>
         <div class="tiles tiles--3">
@@ -411,11 +404,11 @@
       </div>
     </section>
 
-    <section class="section section--navy" id="recenzii">
+    <section class="section section--light" id="recenzii">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow">Recenzii</p>
-          <h2 class="display-lg">Ce spun <em>clientii</em>.</h2>
+          <h2 class="display-lg">Ce spun clientii.</h2>
           <div class="rating">
             <span class="rating__value" id="reviews-rating-value">5.0</span>
             <span class="stars" role="img" aria-label="5 stele"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
@@ -455,11 +448,11 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="servicii">
+    <section class="section" id="servicii">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow">Servicii si preturi</p>
-          <h2 class="display-lg" id="preturi">Chip tuning la preturi clare, <em>fara surprize</em>.</h2>
+          <h2 class="display-lg" id="preturi">Chip tuning la preturi clare, fara surprize.</h2>
           <p class="lead">Soft Stage 1, remapare ECU si TCU, codari si diagnoza. Preturile pornesc de la sumele de mai jos; pretul exact ti-l spunem gratuit, la telefon sau pe WhatsApp.</p>
         </div>
         <div class="cards">
@@ -551,11 +544,11 @@
       </div>
     </section>
 
-    <section class="section" id="intrebari">
+    <section class="section section--light" id="intrebari">
       <div class="container split">
         <div class="section__head">
           <p class="eyebrow">Intrebari frecvente</p>
-          <h2 class="display-lg">Pe scurt, <em>ce vrei sa stii</em>.</h2>
+          <h2 class="display-lg">Pe scurt, ce vrei sa stii.</h2>
         </div>
         <div class="faq">
           <details>
@@ -610,11 +603,11 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <div class="contact-hero">
           <p class="eyebrow">Contact</p>
-          <h2 class="display-lg">Hai sa vorbim despre <em>masina ta</em>.</h2>
+          <h2 class="display-lg">Hai sa vorbim despre masina ta.</h2>
           <p class="lead">Un telefon sau un mesaj si afli pe loc ce poate masina ta, cat costa si cand te putem programa.</p>
           <div class="bubble">
             <p class="bubble__label">Mesajul de pe WhatsApp e gata scris:</p>
