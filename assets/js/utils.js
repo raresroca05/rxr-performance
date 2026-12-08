@@ -34,8 +34,39 @@
     targets.forEach(function(el) { observer.observe(el); });
   };
 
+  const GOOGLE_AD_PARAMS = ['gclid', 'gbraid', 'wbraid'];
+  const GOOGLE_AD_MARK = 'Am gasit RXR pe Google.';
+  const GREETING = 'Buna! ';
+
+  function cameFromGoogleAd() {
+    const params = new URLSearchParams(location.search);
+    return GOOGLE_AD_PARAMS.some(function(name) { return params.has(name); });
+  }
+
+  const fromGoogleAd = cameFromGoogleAd();
+
+  function withGoogleAdMark(message) {
+    if (!fromGoogleAd || message.indexOf(GOOGLE_AD_MARK) !== -1) return message;
+    if (message.indexOf(GREETING) === 0) {
+      return GREETING + GOOGLE_AD_MARK + ' ' + message.slice(GREETING.length);
+    }
+    return GOOGLE_AD_MARK + ' ' + message;
+  }
+
   RXR.whatsappUrl = function(message) {
-    return 'https://wa.me/40744787446?text=' + encodeURIComponent(message || '');
+    return 'https://wa.me/40744787446?text=' + encodeURIComponent(withGoogleAdMark(String(message || '')));
+  };
+
+  RXR.markWhatsappLinks = function() {
+    if (!fromGoogleAd) return;
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(link) {
+      if (link.hostname !== 'wa.me') return;
+      const params = new URLSearchParams(link.search);
+      const message = params.get('text') || '';
+      params.delete('text');
+      const rest = params.toString();
+      link.search = '?text=' + encodeURIComponent(withGoogleAdMark(message)) + (rest ? '&' + rest : '');
+    });
   };
 
   RXR.updateYear = function() {
@@ -78,10 +109,12 @@
     document.addEventListener('DOMContentLoaded', function() {
       RXR.updateYear();
       RXR.initContactTracking();
+      RXR.markWhatsappLinks();
     });
   } else {
     RXR.updateYear();
     RXR.initContactTracking();
+    RXR.markWhatsappLinks();
   }
 
 })();
