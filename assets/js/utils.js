@@ -69,6 +69,19 @@
     });
   };
 
+  RXR.initWhatsappPreviews = function() {
+    document.querySelectorAll('[data-wa-preview]').forEach(function(preview) {
+      const link = document.getElementById(preview.getAttribute('data-wa-preview'));
+      if (!link) return;
+      function show() {
+        const message = new URLSearchParams(link.search).get('text');
+        if (message) preview.textContent = message;
+      }
+      show();
+      new MutationObserver(show).observe(link, { attributes: true, attributeFilter: ['href'] });
+    });
+  };
+
   RXR.updateYear = function() {
     const yearElements = document.querySelectorAll('#year');
     const currentYear = new Date().getFullYear();
@@ -105,16 +118,17 @@
     });
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function() {
-      RXR.updateYear();
-      RXR.initContactTracking();
-      RXR.markWhatsappLinks();
-    });
-  } else {
+  function start() {
     RXR.updateYear();
     RXR.initContactTracking();
     RXR.markWhatsappLinks();
+    RXR.initWhatsappPreviews();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
   }
 
 })();

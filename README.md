@@ -69,7 +69,7 @@ Site promotional pentru atelierul RXR Performance — tuning ECU Stage 1, codari
     ├── css/
     │   └── main.css              Tot stilul: culori, butoane, header, sectiuni, carduri, footer
     └── js/
-        ├── main.js               Calculator (lista de masini se descarca doar cand ajungi la el)
+        ├── main.js               Calculator (lista de masini se descarca doar cand ajungi la el); pe telefon alegerea pe pasi; masina aleasa in bara de jos
         ├── vehicle-database.js   Generat din data/vehicles (6.974 motoare, 30 marci)
         ├── site.js               Meniul activ (desktop + breadcrumb pe mobil), bara de jos pe mobil
         ├── instagram.js          Proiectele de pe Instagram (Behold), incarcate cand te apropii de ele
@@ -96,6 +96,13 @@ Site promotional pentru atelierul RXR Performance — tuning ECU Stage 1, codari
 - **Recenzii reale** (2026-12-07): cele 3 recenzii de pe pagina erau exemple scrise de noi. Acum sunt 3 recenzii reale de pe Google, cu textul neschimbat (doar fara diacritice) si „Recenzie Google" sub nume. Sub stele scrie „13 recenzii Google" (5,0 din 13 pe Google, la 2026-12-07); cand numarul creste, se schimba de mana. Nu punem niciodata recenzii inventate pe site.
 - **Zone de atingere** (2026-11-18): pe mobil niciun link nu e sub 44 px: logo, meniul breadcrumb, meniul din footer, „Suna acum" si emailul din footer. La Contact, cardurile Telefon si Email se apasa pe toata suprafata.
 - Pe mobil, bara de jos cu „Suna acum" si „WhatsApp" apare doar dupa ce treci de butoanele din hero.
+- **Idei din aplicatii de telefon** (2026-12-08, dupa aplicatiile noi de pe Mobbin; toate sase intr-o singura schimbare):
+  - **Calculator pe pasi** (doar pe telefon, sub 700 px): in locul celor 4 liste, cate o intrebare pe ecran, cu placute mari, „Pasul 1 din 4", linie de progres, buton inapoi si cautare la listele lungi. La marci apar intai cele 7 de la „Fara surprize", apoi „Toate (30)". Se opreste scotand `data-picker` din `<div class="calc" data-picker>`; de la 700 px raman listele.
+  - **Caseta verde in rezultat**: „Diagnoza gratuita daca faci tuning la noi" si „100% reversibil, software-ul original salvat".
+  - **Masina aleasa te urmeaza**: dupa rezultat, bara de jos arata masina si puterea estimata deasupra butoanelor, iar butonul WhatsApp din bara si cel de la Contact trimit mesajul din calculator.
+  - **Mesajul se vede inainte**: la Contact, deasupra butoanelor, apare mesajul de WhatsApp gata scris, cu „marca, anul si motorul" ca parte de completat.
+  - **Mesaje gata scrise**: la Contact, 4 randuri care deschid WhatsApp cu textul lor (programare, Stage 1 TCU, cat dureaza, diagnoza).
+  - **Recenziile se gliseaza** pe telefon si tableta, ca proiectele.
 
 ### Calculator vehicule
 

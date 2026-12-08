@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://feeds.behold.so" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..500&amp;family=Instrument+Serif:ital@1&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..500&amp;family=Instrument+Serif:ital@1&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="assets/css/main.css?v=2026-11-18">
+  <link rel="stylesheet" href="assets/css/main.css?v=2026-12-08">
   <script src="assets/js/utils.js" defer></script>
 
   <script type="application/ld+json">
@@ -287,7 +287,34 @@
           <h2 class="display-lg">Cat <em>poate</em> masina ta cu Stage&nbsp;1?</h2>
           <p class="lead">Alege marca, modelul, generatia si motorizarea. Iti aratam puterea si cuplul estimate dupa remapare.</p>
         </div>
-        <div class="calc">
+        <div class="calc" data-picker>
+          <div class="pick">
+            <div class="pick__head">
+              <button type="button" class="btn btn--ghost btn--icon pick__back" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">Pasul anterior</span></button>
+              <div>
+                <p class="pick__count">Pasul 1 din 4</p>
+                <h3 class="pick__title" tabindex="-1">Alege marca</h3>
+              </div>
+            </div>
+            <div class="pick__bar" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+            <p class="pick__path" hidden></p>
+            <div class="pick__search">
+              <label class="sr-only" for="pick-filter">Cauta in lista</label>
+              <input id="pick-filter" type="search" placeholder="Cauta in lista" autocomplete="off" autocapitalize="off" spellcheck="false">
+            </div>
+            <div class="pick__tiles">
+              <span class="pick__tile pick__tile--skeleton" aria-hidden="true"></span>
+              <span class="pick__tile pick__tile--skeleton" aria-hidden="true"></span>
+              <span class="pick__tile pick__tile--skeleton" aria-hidden="true"></span>
+              <span class="pick__tile pick__tile--skeleton" aria-hidden="true"></span>
+              <span class="pick__tile pick__tile--skeleton" aria-hidden="true"></span>
+              <span class="pick__tile pick__tile--skeleton" aria-hidden="true"></span>
+              <span class="pick__tile pick__tile--skeleton" aria-hidden="true"></span>
+              <span class="pick__tile pick__tile--skeleton" aria-hidden="true"></span>
+            </div>
+            <p class="pick__empty" hidden>Nu am gasit nimic. Incearca alt nume.</p>
+            <button type="button" class="btn btn--ghost btn--sm pick__reset" hidden>Alege alta masina</button>
+          </div>
           <div class="calc__form">
             <div class="field">
               <label for="brand-select">Marca</label>
@@ -326,9 +353,13 @@
                   <p class="metric__hint">estimat</p>
                 </div>
               </div>
+              <ul class="assure assure--box">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Diagnoza gratuita daca faci tuning la noi</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>100% reversibil, software-ul original salvat</li>
+              </ul>
               <p class="calc-result__note" id="result-na-note" hidden>Motor atmosferic: fara turbo, castigul la Stage 1 este mic, in jur de 5%.</p>
               <p class="calc-result__note">Valorile sunt estimative si pot varia in functie de starea motorului si de software. Pentru cifre exacte, suna-ne sau trimite-ne masina pe WhatsApp.</p>
-              <div class="btn-row btn-row--main">
+              <div class="btn-row btn-row--main" data-main-cta>
                 <a href="tel:0744787446" class="btn btn--call btn-cta"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Suna acum</span></a>
                 <span class="wa-wrap no-swap"><a id="whatsapp-cta" href="https://wa.me/40744787446?text=Buna%21%20As%20vrea%20o%20oferta.%20Masina%20mea%20este%3A%20" target="_blank" rel="noopener noreferrer" class="btn btn--wa btn-cta-wa no-swap"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Trimite pe WhatsApp</span></a></span>
               </div>
@@ -421,6 +452,7 @@
           </article>
         </div>
         <div class="section__foot">
+          <span class="swipe-hint">Gliseaza pentru mai multe<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           <a id="google-reviews-link" href="https://www.google.com/search?q=RXR+Performance+Cluj+Napoca" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Toate recenziile pe Google</span></a>
         </div>
       </div>
@@ -587,11 +619,24 @@
           <p class="eyebrow">Contact</p>
           <h2 class="display-lg">Hai sa vorbim despre <em>masina ta</em>.</h2>
           <p class="lead">Un telefon sau un mesaj si afli pe loc ce poate masina ta, cat costa si cand te putem programa.</p>
+          <div class="bubble">
+            <p class="bubble__label">Mesajul de pe WhatsApp e gata scris:</p>
+            <p class="bubble__text"><span data-wa-preview="contact-wa">Buna! As vrea o oferta. Masina mea este: </span><i class="bubble__hint">marca, anul si motorul</i></p>
+          </div>
           <div class="btn-row btn-row--main" data-main-cta>
             <a href="tel:0744787446" class="btn btn--call btn-cta"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Suna acum</span></a>
-            <span class="wa-wrap no-swap"><a href="https://wa.me/40744787446?text=Buna%21%20As%20vrea%20o%20oferta.%20Masina%20mea%20este%3A%20" target="_blank" rel="noopener noreferrer" class="btn btn--wa btn-cta-wa no-swap"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></span>
+            <span class="wa-wrap no-swap"><a id="contact-wa" href="https://wa.me/40744787446?text=Buna%21%20As%20vrea%20o%20oferta.%20Masina%20mea%20este%3A%20" target="_blank" rel="noopener noreferrer" class="btn btn--wa btn-cta-wa no-swap"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></span>
           </div>
           <p class="contact-hero__hours">Doar cu programare, de luni pana sambata.</p>
+          <div class="asks">
+            <p class="asks__label">Sau alege un mesaj gata scris:</p>
+            <div class="asks__list">
+              <span class="wa-wrap no-swap"><a href="https://wa.me/40744787446?text=Buna%21%20As%20vrea%20o%20programare%20pentru%20Stage%201.%20Masina%20mea%20este%3A%20" target="_blank" rel="noopener noreferrer" class="ask btn-cta-wa no-swap"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Vreau o programare</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></span>
+              <span class="wa-wrap no-swap"><a href="https://wa.me/40744787446?text=Buna%21%20Am%20cutie%20automata.%20Merita%20sa%20fac%20si%20Stage%201%20TCU%20pe%20langa%20motor%3F%20Masina%20mea%20este%3A%20" target="_blank" rel="noopener noreferrer" class="ask btn-cta-wa no-swap"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Merita si Stage 1 TCU?</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></span>
+              <span class="wa-wrap no-swap"><a href="https://wa.me/40744787446?text=Buna%21%20Cat%20dureaza%20un%20Stage%201%3F%20Masina%20mea%20este%3A%20" target="_blank" rel="noopener noreferrer" class="ask btn-cta-wa no-swap"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Cat dureaza un Stage 1?</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></span>
+              <span class="wa-wrap no-swap"><a href="https://wa.me/40744787446?text=Buna%21%20As%20vrea%20o%20programare%20la%20diagnoza.%20Masina%20mea%20este%3A%20" target="_blank" rel="noopener noreferrer" class="ask btn-cta-wa no-swap"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Vreau o diagnoza</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></span>
+            </div>
+          </div>
         </div>
         <div class="info">
           <div class="info__card">
@@ -637,6 +682,7 @@
   </footer>
 
   <div class="action-bar">
+    <p class="action-bar__car" hidden><span></span><b></b></p>
     <a href="tel:0744787446" class="btn btn--call btn-cta"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Suna acum</span></a>
     <span class="wa-wrap no-swap"><a href="https://wa.me/40744787446?text=Buna%21%20As%20vrea%20o%20oferta.%20Masina%20mea%20este%3A%20" target="_blank" rel="noopener noreferrer" class="btn btn--wa btn-cta-wa no-swap"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></span>
   </div>

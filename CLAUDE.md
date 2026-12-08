@@ -41,14 +41,17 @@ Promotional website for automotive ECU tuning, car coding, and diagnostic servic
     ├── css/main.css          # Everything: tokens, buttons, header + crumbs, hero, sections, cards,
     │                         # projects, calculator, tiles, reviews, FAQ, contact, footer, action bar
     └── js/
-        ├── main.js           # Calculator; loads vehicle-database.js only when #calculator is near
+        ├── main.js           # Calculator; loads vehicle-database.js only when #calculator is near.
+        │                     # Also the phone tile picker (.pick) and the picked car that follows
+        │                     # the visitor (bar strip, Contact message)
         ├── vehicle-database.js # generated from data/vehicles/*.json (6,974 engines, 30 brands)
         ├── site.js           # Active section in .nav (desktop) and .crumbs (mobile); hides the
         │                     # mobile .action-bar while a [data-main-cta] row is on screen
         ├── instagram.js      # Behold feed -> [data-ig-grid] cards, fetched when the grid is near
         ├── reviews.js        # Google Places reviews loader (not set up; the 3 real reviews in the HTML show)
         ├── gtm.js            # Google Tag Manager loader
-        └── utils.js          # window.RXR: trackEvent, trackConversion, whatsappUrl, phone/WhatsApp click tracking
+        └── utils.js          # window.RXR: trackEvent, trackConversion, whatsappUrl, phone/WhatsApp click tracking,
+                              # the Google ad mark, the message preview ([data-wa-preview])
 ```
 
 The redirect pages keep `location.search` (so `?gclid=` from ads survives) and fall back to a `meta refresh`. Ads should still point straight at `https://rxr-performance.ro/`.
@@ -63,9 +66,10 @@ The redirect pages keep `location.search` (so `?gclid=` from ads survives) and f
 - **Hero**: two columns from 1000px: text + buttons on the left, the `.dyno` card on the right (one column on mobile, the card under the buttons). The card is an inline SVG power curve for a BMW 320d F30 LCI, 190 → 236 CP, +24%: the calculator's own numbers for that car (diesel 121-200 CP rule). They are typed into the HTML, so if that rule changes in `tools/build-vehicle-db.py`, update the card. The `.stats` strip with the four numbers sits under both columns.
 - **Rows with a label on the left** (`.aside`: Certificari, Fara surprize), the 4 steps as a `.steps` timeline (down the page on mobile, across from 900px), and the FAQ as `.split` (heading left and sticky, questions right, from 1000px).
 - **Equal frames**: `.cards`, `.tiles`, `.reviews`, `.info` use `grid-auto-rows: 1fr`, so every card in a group has the same height. Keep card content short; no expanding blocks inside cards.
+- **Swipe rows**: `.projects` and `.reviews` are one shared rule: a row that swipes sideways with snap under 1000px (cards 76% and 84% wide on phones, 44% from 700px), a grid from 1000px (4 and 3 columns). A new swipe row joins that rule instead of copying it, and gets a `.swipe-hint` in its `.section__foot`.
 - **Header**: see-through with a blur (solid where the browser has no blur). Logo + (desktop) `.nav` links with a pill on the active one + two round icon-only buttons (WhatsApp, phone). On mobile a breadcrumb strip `.crumbs` sits under the header row (Acasa / Proiecte / Calculator / Recenzii / Preturi / Contact), highlights the section in view and scrolls itself to keep it centered.
 - **Buttons are small and pill-shaped** (46px main, 44px round icon). Call buttons say `<span>Suna acum</span>` (marketing, 2026-10-29); the phone number is not shown as text (2026-10-23, owner: WhatConverts showed its 0364 tracking number on the page). Service cards use icon-only WhatsApp + phone buttons with `sr-only` labels. On phones the two main buttons share the row and wrap when one is too wide.
-- **Mobile action bar** (`.action-bar`, < 900px): "Suna acum" + "WhatsApp", two equal columns. It slides away while the hero or contact buttons (`[data-main-cta]`) are visible, so there are never two pairs of the same buttons on screen.
+- **Mobile action bar** (`.action-bar`, < 900px): "Suna acum" + "WhatsApp", two equal columns. It slides away while the hero, calculator result or contact buttons (`[data-main-cta]`) are visible, so there are never two pairs of the same buttons on screen. Its first child is an empty hidden line, `<p class="action-bar__car" hidden>`, on all three pages (the shell must match); only the calculator fills it (see "Patterns from phone apps").
 - **No reveal animations, no grain, no ticker, no side chapter nav** — content is visible without JS. Only motion: skeleton shimmer, small hovers, smooth scroll (all off under reduced motion).
 - **Mobile first (90% of traffic)**: `viewport-fit=cover`, safe-area padding on the bar, 16px selects, tap targets >= 44px, buttons `white-space: nowrap`, no horizontal scroll at 360px.
 - **Tap areas (owner, 2026-11-18)**: the tap size is one token, `--tap: 44px` (`.btn--sm`, `.btn--icon`, the logo link, the crumb strip through `--crumbs-h`, the footer menu, the footer's "Suna acum" and email links). On phones no link is under 44 px; from 900px the footer menu and the footer logo keep their smaller size (36px rows), like the desktop `.nav` (38px). In Contact the Telefon and Email cards are links themselves (`<a class="info__card">`; the Telefon one carries `btn-cta`), so the whole card is the tap area. Before this the four contact links were 17 to 20 px tall, the crumbs 40, the footer menu 36 and the logo 26.
@@ -82,6 +86,14 @@ The redirect pages keep `location.search` (so `?gclid=` from ads survives) and f
 - **Hero stat "160+ clienti multumiti"** is real (owner confirmed 2026-10-29).
 - **Real reviews only** (owner, 2026-12-07): the three reviews in Recenzii were examples typed into the HTML, with made-up names and "Cluj-Napoca" under them. They were swapped for three real Google reviews (Razvan V., Dancu C., Maxx 55), each text as written minus its diacritics, with "Recenzie Google" under the name. The line under the stars reads "13 recenzii Google": Google showed 5,0 from 13 reviews on 2026-12-07. Never put an example or invented review on the page: EU consumer rules ban fake reviews shown as real. When the count on Google changes, update the "13" by hand (`reviews.js` would do it once its key and Place ID are set).
 - **Hero stat "2.500+ vehicule in calculator"** is the number the owner wants shown (2026-10-07); the DB itself now has 6,974 entries, so the claim is true. Do not change it unless the owner asks.
+- **Patterns from phone apps** (owner, 2026-12-08, after a look at new iOS apps on Mobbin; all six in one change, so a change in leads cannot be pinned on one of them):
+  - **Tile picker on phones** (`.pick`, under 700px): the four dropdowns become one question per screen with big tiles, "Pasul 1 din 4" and a four-part progress line, a back button, and a search box when a list has more than 12 entries. Brands start with the seven named under "Fara surprize" (`POPULAR_BRANDS` in `main.js`) plus a "Toate (30)" tile; brand and model tiles sit in two columns, generation and engine in one. The tiles only set the same four `<select>`s and fire `change`, so the lookup, the result and `vehicle_lookup` are untouched, and from 700px the dropdowns show as before. **Off switch**: remove `data-picker` from `<div class="calc" data-picker>` and the dropdowns are back on every width. If the car data fails to load, the dropdowns show with "Calculatorul nu s-a incarcat".
+  - **Good-news box in the result** (`.assure.assure--box`): "Diagnoza gratuita daca faci tuning la noi" and "100% reversibil, software-ul original salvat". Both facts were already on the page; add nothing here that is not said elsewhere.
+  - **The picked car follows the visitor**: after a result, the bottom bar shows one line above its buttons ("BMW Seria 3 · 320d 2.0 190 CP" and "236 CP estimat", via `.has-car` on `<html>`, which also makes room for the taller bar), and the bar's WhatsApp button and the Contact WhatsApp button (`#contact-wa`) send the calculator's message. A WhatsApp button carries the car only where the page shows the car next to it; header, hero, service cards and ready messages keep their own text. Changing a dropdown or tile puts everything back.
+  - **Message preview in Contact** (`.bubble`): the ready message is shown above the buttons, with "marca, anul si motorul" as the part the visitor adds. The text is read from the link itself (`data-wa-preview="contact-wa"`, `RXR.initWhatsappPreviews`, which also follows later changes of that link), so it always shows what will be sent, the Google ad mark included.
+  - **Ready messages in Contact** (`.asks`): four rows, each a WhatsApp link with its own text (programare, Stage 1 TCU, cat dureaza, diagnoza), every text ending in "Masina mea este: ". They follow the tracking pattern like every `wa.me` link. The index page now has 15 WhatsApp links.
+  - **Reviews swipe sideways** under 1000px (see "Swipe rows"); the score, the count and the Google button were already there.
+  - **Files can be out of step for 10 minutes after a push** (GitHub Pages lets a browser keep a file that long, and only the stylesheet has `?v=`). New page pieces that scripts fill are therefore written in the HTML (the bar line, the picker), and a script never calls a helper that only a newer copy of another script has.
 - **One power figure, "pana la +28%"** (owner, 2026-12-08): the hero line, the stats strip ("+28%", "Putere, maxim estimat"), the pack card, the FAQ entry "Ce este un soft Stage 1?" and the JSON-LD ECU offer all say "pana la +28%", marked "(estimat)". It is the calculator's top estimate (diesel turbo up to 120 CP, see "Calculator algorithm") and the figure in the Stage 1 ads. No measured gain is on file. Torque tops out at +25% in the same rules, so the figure is for power only. Do not write +30% or 15-30% again.
 
 ## Key Patterns
@@ -92,7 +104,7 @@ The redirect pages keep `location.search` (so `?gclid=` from ads survives) and f
 - **No build step** — edit HTML/CSS/JS directly, deploy static files
 - **Commit author**: `Rares Roca <contact@rxr-performance.ro>`
 - **Shared shell** (header, crumbs, footer, action bar, icon sprite) is duplicated in `index.html`, `confidentialitate.html` and `404.html` — keep them in sync. On other pages the links point to `index.html#…` (`/#…` on 404).
-- **Tracking aliases (keep!)**: every `tel:` link carries `btn-cta`; every `wa.me` link carries `btn-cta-wa no-swap` AND sits inside `<span class="wa-wrap no-swap">…</span>` (`.wa-wrap` is `display: contents`, so it adds no box). The GTM triggers match the link URL (contains `wa.me` or `tel:`), not these classes (container read 2026-11-23). The wrapper was added because WhatConverts skipped the children of a `no-swap` element but still rewrote that element's own `href`, and changed `wa.me/40744787446` into its tracking number (seen live 2026-10-23). WhatConverts no longer runs (2026-11-26), so the wrapper guards nothing now; it stays because it adds no box and costs nothing.
+- **Tracking aliases (keep!)**: every `tel:` link carries `btn-cta`; every `wa.me` link (buttons and the `.ask` rows in Contact) carries `btn-cta-wa no-swap` AND sits inside `<span class="wa-wrap no-swap">…</span>` (`.wa-wrap` is `display: contents`, so it adds no box). The GTM triggers match the link URL (contains `wa.me` or `tel:`), not these classes (container read 2026-11-23). The wrapper was added because WhatConverts skipped the children of a `no-swap` element but still rewrote that element's own `href`, and changed `wa.me/40744787446` into its tracking number (seen live 2026-10-23). WhatConverts no longer runs (2026-11-26), so the wrapper guards nothing now; it stays because it adds no box and costs nothing.
 - `.hidden` and `[hidden]` are `display:none !important` (calculator result relies on this)
 
 ## Color Theme (graphite + blue, 2026-11-16)
@@ -107,6 +119,7 @@ The redirect pages keep `location.search` (so `?gclid=` from ads survives) and f
 --wa:        #14843f   --wa-ink: #ffffff (WhatsApp buttons, white text 4.8:1; brighter greens are unreadable with white)
 --wa-text:   #25d366   (green text and check icons on the dark background)
 --good:      #3ccf7f   (green dots, "Cel mai popular" badge, gains)
+--good-soft: rgba(60, 207, 127, .07)   --good-line: rgba(60, 207, 127, .26)   (fill and border of the green boxes: calculator result, message preview)
 --m-light:   #5ab0ff   --m-dark: #2340a8   --m-red: #e5262e   (M-stripes: logo underline, hero card edge)
 --star:      #facc15
 ```
@@ -139,7 +152,7 @@ Naturally aspirated petrol: +6% CP / +5% Nm (result shows a note that the gain i
 Plug-in hybrid (system output): +10% / +10%
 ```
 
-Generations are listed by start year, engines by power. The result's WhatsApp button (`#whatsapp-cta`) gets a prefilled message with the chosen car and the estimate. The database loads lazily from `assets/js/vehicle-database.js?v=2026-10-20`.
+Generations are listed by start year, engines by power. The result's WhatsApp button (`#whatsapp-cta`) gets a prefilled message with the chosen car and the estimate; the bottom bar and the Contact button get the same message while a result is shown. The database loads lazily from `assets/js/vehicle-database.js?v=2026-10-20`.
 
 ## Analytics & Tracking
 
