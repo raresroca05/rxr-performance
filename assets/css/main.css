@@ -189,7 +189,7 @@ button, input, select { font: inherit; }
 }
 
 .display-xl {
-  font-size: clamp(2.1rem, 6.6vw + .55rem, 4.9rem);
+  font-size: clamp(2.5rem, 7vw + 1rem, 4.9rem);
   line-height: .98;
 }
 
@@ -448,49 +448,47 @@ button, input, select { font: inherit; }
 }
 
 .hero {
-  padding: 36px 0 56px;
+  padding: 40px 0 64px;
   overflow: hidden;
 }
 
 .hero__grid {
   display: grid;
-  gap: 36px;
+  gap: 48px;
 }
 
 .hero__inner {
   display: grid;
   justify-items: start;
-  gap: 18px;
+  gap: 20px;
 }
 
 .hero__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px 20px;
+  color: var(--text-2);
+  font-size: .9rem;
+  font-weight: 550;
 }
 
-.pill {
+.hero__meta li {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 32px;
-  padding: 0 11px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  color: var(--text-2);
-  font-size: .84rem;
-  font-weight: 550;
+  gap: 8px;
   white-space: nowrap;
 }
 
-.pill .icon {
-  width: 15px;
-  height: 15px;
+.hero__meta .icon {
+  width: 16px;
+  height: 16px;
   color: var(--text-3);
 }
 
-@media (max-width: 559px) {
-  .pill--hours { display: none; }
+.hero__meta--proof b {
+  color: var(--text);
+  font-weight: 750;
+  font-stretch: var(--semi);
 }
 
 .dot {
@@ -510,25 +508,20 @@ button, input, select { font: inherit; }
 
 .map {
   display: grid;
-  gap: 14px;
+  gap: 18px;
   min-width: 0;
-  padding: 16px;
+  padding: 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--night-2);
 }
 
-.map__bar {
+.map__title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-}
-
-.map__title {
-  display: grid;
-  gap: 2px;
+  gap: 4px 12px;
 }
 
 .map__title b {
@@ -546,7 +539,7 @@ button, input, select { font: inherit; }
 }
 
 .map__switch {
-  display: inline-grid;
+  display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 2px;
   border: 1px solid var(--line-strong);
@@ -597,68 +590,22 @@ button, input, select { font: inherit; }
 
 .map__grid {
   display: grid;
-  grid-template-columns: 2.5rem repeat(7, minmax(0, 1fr));
-  gap: 3px;
-  font-size: .7rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.map__corner,
-.map__col,
-.map__row {
-  display: flex;
-  align-items: center;
-  color: var(--text-3);
-  font-weight: 550;
-}
-
-.map__col {
-  justify-content: center;
-  padding-bottom: 3px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
 }
 
 .map__grid i {
-  display: grid;
-  place-items: center;
-  height: 30px;
-  border-radius: 3px;
+  display: block;
+  height: 28px;
+  border-radius: 4px;
   background: var(--t);
-  color: var(--ink);
-  font-style: normal;
   transition: background-color .45s ease calc(var(--c) * 45ms);
   animation: map-warm 1s ease-out calc(.6s + var(--c) * 120ms) backwards;
 }
 
-.map__grid b {
-  grid-area: 1 / 1;
-  font-weight: 650;
-  transition: opacity .3s ease calc(var(--c) * 45ms);
-}
-
-.map__grid b:first-child {
-  opacity: 0;
-  animation: map-out .5s ease calc(.75s + var(--c) * 120ms) backwards;
-}
-
-.map__grid b:last-child { animation: map-in .5s ease calc(.75s + var(--c) * 120ms) backwards; }
-
 .map:has(#map-stock:checked) .map__grid i { background: var(--s); }
-.map:has(#map-stock:checked) .map__grid b:first-child { opacity: 1; }
-.map:has(#map-stock:checked) .map__grid b:last-child { opacity: 0; }
 
 @keyframes map-warm { from { background-color: var(--s); } }
-@keyframes map-out { from { opacity: 1; } }
-@keyframes map-in { from { opacity: 0; } }
-
-.map__axis {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: -6px;
-  padding-left: calc(2.5rem + 3px);
-  color: var(--text-3);
-  font-size: .74rem;
-}
 
 .map__stats {
   display: grid;
@@ -673,6 +620,8 @@ button, input, select { font: inherit; }
   gap: 2px;
 }
 
+.map:has(#map-stock:checked) .map__stats p + p b { color: var(--text-3); }
+
 .map__stats span {
   color: var(--text-3);
   font-size: .8rem;
@@ -686,67 +635,57 @@ button, input, select { font: inherit; }
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  transition: color .3s;
 }
 
 .map__stats .is-hot { color: var(--hot-text); }
 .map__stats .is-good { color: var(--gain); }
 
-.map__stack {
+.map__link {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 12px;
-  color: var(--text-3);
-  font-size: .82rem;
-}
-
-.map__stack b {
-  color: var(--text-2);
-  font-weight: 650;
-}
-
-.map__stack i {
-  color: var(--text-3);
-  font-style: normal;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 16px;
-  margin-top: 44px;
-  padding-top: 22px;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  margin-top: -4px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
-}
-
-.stats li {
-  display: grid;
-  gap: 6px;
-}
-
-.stats b {
-  font-size: clamp(1.75rem, 2.4vw + 1rem, 2.6rem);
-  font-weight: 800;
-  font-stretch: var(--wide);
-  letter-spacing: -.03em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.stats span {
   color: var(--text-3);
-  font-size: .9rem;
+  font-size: .84rem;
+}
+
+.map__link span {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.map__link b {
+  color: var(--text);
+  font-size: .95rem;
+  font-weight: 650;
+  font-stretch: var(--semi);
+}
+
+.map__link .icon {
+  width: 16px;
+  height: 16px;
+  transition: transform .2s, color .2s;
+}
+
+.map__link:hover .icon { color: var(--text); }
+
+@media (hover: hover) {
+  .map__link:hover .icon { transform: translateX(3px); }
 }
 
 @media (min-width: 700px) {
-  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .map { padding: 20px; }
-  .map__grid { font-size: .8rem; }
+  .map { padding: 24px; }
   .map__grid i { height: 36px; }
 }
 
 @media (min-width: 1000px) {
-  .hero { padding: 72px 0; }
+  .hero { padding: 88px 0; }
+  .hero .display-xl { font-size: clamp(3.6rem, 4.4vw + 1rem, 4.6rem); }
 
   .hero__grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
