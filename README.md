@@ -10,7 +10,7 @@ Site promotional pentru atelierul RXR Performance — tuning ECU Stage 1, codari
 - 📞 **Telefon**: +40 744 787 446
 - 📧 **Email**: contact@rxr-performance.ro
 - 🕒 **Program**: Luni-Sambata, doar cu programare
-- 📱 **Social**: [Facebook](https://www.facebook.com/rxrperformance) · [Instagram](https://www.instagram.com/rxrperformance) · [TikTok](https://www.tiktok.com/@rxrperformance)
+- 📱 **Social**: [Facebook](https://www.facebook.com/profile.php?id=61574404772496) · [Instagram](https://www.instagram.com/rxrperformance) · [TikTok](https://www.tiktok.com/@rxrperformance)
 
 ---
 

@@ -220,7 +220,8 @@ Generations are listed by start year, engines by power. The result's WhatsApp bu
 - Email: contact@rxr-performance.ro (TODO: migrate to business email)
 - Address: Strada Sannicoara 6, 407042 Cluj-Napoca
 - Hours: Luni-Sambata, only by appointment, no clock hours (owner, 2026-12-06)
-- Social: facebook.com/rxrperformance · instagram.com/rxrperformance · tiktok.com/@rxrperformance
+- Social: facebook.com/profile.php?id=61574404772496 · instagram.com/rxrperformance · tiktok.com/@rxrperformance
+- Facebook link (Rares, 2026-12-09): the Facebook page has no username, and facebook.com/rxrperformance showed "This content isn't available right now", so the JSON-LD `sameAs`, the Contact button and `README.md` link the page by its number. If the page gets the username `rxrperformance` in Facebook, the short address can come back; open it first.
 
 ## TODO
 
