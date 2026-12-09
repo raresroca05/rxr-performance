@@ -59,6 +59,8 @@
     const ctas = document.querySelectorAll('[data-main-cta]');
     if (!bar || !ctas.length) return;
 
+    const header = document.getElementById('site-header');
+    const top = header ? header.offsetHeight : 0;
     const visible = new Set();
     const observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -66,7 +68,7 @@
         else visible.delete(entry.target);
       });
       bar.classList.toggle('is-away', visible.size > 0);
-    });
+    }, { rootMargin: '-' + top + 'px 0px 0px 0px' });
 
     ctas.forEach(function (cta) { observer.observe(cta); });
   }
