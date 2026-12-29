@@ -17,8 +17,6 @@
   --writing: #A9A08B;
 
   --night: var(--paper);
-  --heat-1: var(--pen);
-  --heat: var(--pen);
   --wa: var(--pen);
   --wa-hover: var(--pen-hover);
   --wa-ink: var(--sheet);
@@ -159,25 +157,6 @@ button, input, select { font: inherit; }
 .display-lg {
   font-size: clamp(1.6875rem, 3.3vw, 2.25rem);
   line-height: 1.1;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-2);
-  font-size: .92rem;
-  font-weight: 650;
-  font-stretch: var(--semi);
-}
-
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: var(--cell, var(--heat-1));
 }
 
 .lead {
@@ -1606,21 +1585,22 @@ button, input, select { font: inherit; }
 .error-page .btn-row { justify-content: center; }
 
 .error-page__code {
+  position: relative;
   color: var(--text);
   font-size: clamp(5rem, 22vw, 10rem);
   font-weight: 800;
-  font-stretch: var(--wide);
   letter-spacing: -.04em;
   line-height: 1;
 }
 
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .error-page__code {
-    background: var(--heat);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+.error-page__x {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: .56em;
+  height: .56em;
+  margin-left: .08em;
+  transform: translateY(-50%);
 }
 
 @media (prefers-reduced-motion: reduce) {
