@@ -167,7 +167,7 @@
     const nmPercent = Math.round((nmGain / vehicle.stockNm) * 100);
     const url = RXR.whatsappUrl(
       'Buna! Sunt interesat de Stage 1 pentru ' + vehicle.brand + ' ' + vehicle.model + ', ' + vehicle.engine +
-      '. Calculatorul arata ' + vehicle.stage1HP + ' CP si ' + vehicle.stage1Nm + ' Nm.'
+      '. Calculatorul estimeaza ' + vehicle.stage1HP + ' CP si ' + vehicle.stage1Nm + ' Nm.'
     );
 
     setText('result-vehicle-name', vehicle.brand + ' ' + vehicle.model);
