@@ -73,6 +73,21 @@
     ctas.forEach(function (cta) { observer.observe(cta); });
   }
 
+  function initHeroAsk() {
+    const input = document.getElementById('hero-car');
+    const link = document.getElementById('hero-wa');
+    if (!input || !link || !window.RXR || !window.RXR.whatsappUrl) return;
+    const base = new URLSearchParams(link.search).get('text') || '';
+
+    input.addEventListener('input', function () {
+      link.href = window.RXR.whatsappUrl(base + input.value.trim().slice(0, 80));
+    });
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') link.click();
+    });
+  }
+
   initSectionNav();
   initActionBar();
+  initHeroAsk();
 })();
