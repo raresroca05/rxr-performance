@@ -3,9 +3,9 @@
 
   const DATABASE_URL = 'assets/js/vehicle-database.js?v=2026-10-20';
   const SELECT_IDS = ['brand-select', 'model-select', 'generation-select', 'engine-select'];
-  const PLACEHOLDERS = ['Selecteaza marca', 'Selecteaza modelul', 'Selecteaza generatia', 'Selecteaza motorizarea'];
-  const STEP_TITLES = ['Alege marca', 'Alege modelul', 'Alege generatia', 'Alege motorizarea'];
-  const DONE_TITLE = 'Estimarea pentru masina ta';
+  const PLACEHOLDERS = ['Selectează marca', 'Selectează modelul', 'Selectează generația', 'Selectează motorizarea'];
+  const STEP_TITLES = ['Alege marca', 'Alege modelul', 'Alege generația', 'Alege motorizarea'];
+  const DONE_TITLE = 'Estimarea pentru mașina ta';
   const POPULAR_BRANDS = ['BMW', 'Audi', 'Volkswagen', 'Skoda', 'Seat', 'Mercedes-Benz', 'Ford'];
   const LONG_LIST = 12;
   const WIDE_FROM_STEP = 2;
@@ -274,7 +274,7 @@
         initVehicleLookup(selects, result, carry);
         picker.render();
       }, function () {
-        selects[0].options[0].textContent = 'Calculatorul nu s-a incarcat';
+        selects[0].options[0].textContent = 'Calculatorul nu s-a încărcat';
         picker.off();
       });
     }

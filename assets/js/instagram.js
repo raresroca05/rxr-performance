@@ -4,14 +4,14 @@
   const FEED_URL = 'https://feeds.behold.so/3nVTXEc9DkXMC5BLJr2Z';
   const PROFILE_URL = 'https://www.instagram.com/rxrperformance';
   const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-  const SIZES = '(min-width: 1000px) 25vw, (min-width: 700px) 44vw, 76vw';
+  const SIZES = '(min-width: 900px) 20vw, (min-width: 700px) 30vw, 74vw';
   const BRANDS = ['bmw', 'audi', 'volkswagen', 'golf', 'passat', 'skoda', 'octavia', 'superb', 'seat', 'cupra', 'mercedes', 'porsche', 'ford', 'opel', 'renault', 'dacia', 'peugeot', 'citroen', 'mazda', 'toyota', 'honda', 'hyundai', 'kia', 'nissan', 'mini', 'jaguar', 'land rover', 'range rover', 'volvo', 'alfa', 'fiat', 'jeep', 'subaru', 'mitsubishi', 'ssangyong', 'suzuki', 'lexus', 'infiniti', 'tesla', 'maserati', 'ferrari', 'lamborghini', 'bentley', 'aston martin', 'mclaren', 'smart', 'iveco', 'scania', 'daf'];
   const SERVICES = [
     { re: /stage\s?2/, label: 'Stage 2' },
     { re: /stage\s?1/, label: 'Stage 1' },
-    { re: /codar|coding/, label: 'Codari' },
+    { re: /codar|coding/, label: 'Codări' },
     { re: /\btcu\b|cutie/, label: 'TCU' },
-    { re: /diagnoz/, label: 'Diagnoza' },
+    { re: /diagnoz/, label: 'Diagnoză' },
     { re: /retrofit/, label: 'Retrofit' }
   ];
 
@@ -60,7 +60,7 @@
     });
     const parts = (car || lines[0] || '').split(/\s[—–|-]\s|\s·\s/);
     return {
-      model: (parts[0] || 'Proiect RXR').slice(0, 42),
+      model: (parts[0] || 'Lucrare RXR').slice(0, 42),
       detail: parts.slice(1).join(' · ').slice(0, 60)
     };
   }

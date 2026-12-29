@@ -42,35 +42,11 @@
       .replace(/"/g, '&quot;');
   }
 
-  function renderStars(rating) {
-    const r = Math.round(rating);
-    let html = '<span class="stars" role="img" aria-label="' + r + ' stele">';
-    for (let i = 0; i < 5; i++) {
-      const style = i < r ? '' : ' style="color:var(--text-3)"';
-      html += '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"' + style + '><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
-    }
-    html += '</span>';
-    return html;
-  }
-
   function reviewCard(review) {
     const author = escapeHtml((review.author_name || 'Anonim').trim());
-    const initial = author.charAt(0).toUpperCase();
     const text = review.text || '';
     const truncated = escapeHtml(text.length > 220 ? text.slice(0, 220).trim() + '…' : text);
-    return [
-      '<article class="review">',
-        renderStars(review.rating || 5),
-        '<p class="review__text">„', truncated, '”</p>',
-        '<div class="review__author">',
-          '<span class="review__avatar">', initial, '</span>',
-          '<div>',
-            '<p class="review__name">', author, '</p>',
-            '<p class="review__meta">Recenzie Google</p>',
-          '</div>',
-        '</div>',
-      '</article>'
-    ].join('');
+    return '<blockquote><p>„' + truncated + '”</p><footer>' + author + ', recenzie Google</footer></blockquote>';
   }
 
   function injectReviews(place) {
@@ -79,7 +55,7 @@
     if (place.rating) {
       const ratingValue = document.getElementById('reviews-rating-value');
       const ratingCount = document.getElementById('reviews-rating-count');
-      if (ratingValue) ratingValue.textContent = Number(place.rating).toFixed(1);
+      if (ratingValue) ratingValue.textContent = Number(place.rating).toFixed(1).replace('.', ',');
       if (ratingCount && place.user_ratings_total) {
         ratingCount.textContent = `${place.user_ratings_total} recenzii Google`;
       }
